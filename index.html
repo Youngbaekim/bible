@@ -724,6 +724,33 @@ body.dark .update-toast,body.dark2 .update-toast{background:#e8ebee;color:#1b1e2
 body.dark .update-toast button,body.dark2 .update-toast button{color:#243e6b}
 body.bright2 .update-toast{background:#3d2b1a;color:#f8f3ea}
 body.bright2 .update-toast button{color:#f4d9a0}
+
+/* ── 휴대폰(≤600px) 손가락 조작용: 본문 창 = 화면 폭, 단추·선택 상자 36px ── */
+@media(max-width:600px){
+  #panels>.panel{flex:0 0 100vw;width:100vw;min-width:100vw;max-width:100vw;margin-left:0;margin-right:0;border-left-width:0;border-right-width:0}
+  .hdr-btns{gap:5px}
+  #search-btn,#plan-btn,#rp-btn,#more-btn{font-size:14px !important;height:36px;padding:0 11px !important;display:inline-flex;align-items:center;justify-content:center}
+  #search-btn,#more-btn{min-width:38px}
+  #theme-sel{display:none}
+  .hdr-row1 .header-title{font-size:13px}
+  .hdr-row2{gap:6px;margin-top:2px}
+  .hsel{font-size:14px;height:36px;padding:0 6px}
+  #font-sel{width:84px}
+  .sbtn{width:34px;height:34px;font-size:13px}
+  .sval{font-size:15px;min-width:26px}
+  #sync-btn,#add-panel-btn{font-size:14px;height:36px;padding:0 12px}
+  .panel-bar{padding:6px 8px;gap:5px}
+  .bar-sel,.book-sel{height:36px;font-size:15px;padding:0 6px}
+  .arr-btn{height:36px;min-width:36px;font-size:20px;padding:0 8px}
+  .ch-btn{height:36px;font-size:16px;min-width:40px}
+  .close-btn{height:36px;min-width:36px;font-size:14px;padding:0 8px}
+  #more-menu button{font-size:15px;padding:13px 16px}
+}
+@media(max-width:380px){
+  .hdr-row2 .cl{display:none}
+  #search-btn,#plan-btn,#rp-btn,#more-btn{padding:0 8px !important}
+  .bar-sel,.book-sel{width:88px}
+}
 </style>
 </head>
 <body class="bright2">
@@ -1771,6 +1798,7 @@ function toggleMore(e){
   if(!m.hidden){m.hidden=true;return;}
   const items=[
     ['↵ '+(lineBreak?'줄바꿈 → 이어쓰기로':'이어쓰기 → 줄바꿈으로'),()=>toggleWrap()],
+    ['🎨 색상 모드: '+(THEME_NAMES[getThemeMode()]||getThemeMode()),()=>showThemeMenu()],
     ['안내',()=>openHelp()],
     [document.getElementById('auth-btn').textContent.trim(),()=>authClick()]
   ];
@@ -1779,6 +1807,14 @@ function toggleMore(e){
   const r=document.getElementById('more-btn').getBoundingClientRect();
   m.style.top=(r.bottom+6)+'px';m.style.right=Math.max(8,window.innerWidth-r.right)+'px';
   m.hidden=false;
+}
+// ⋮ 메뉴 안 색상 모드 고르기(휴대폰에서는 상단 색상 선택 상자를 숨김)
+const THEME_NAMES={system:'🌓 시스템',bright:'☀ Bright',bright2:'☀ Bright2',dark:'🌙 Dark1',dark2:'🌙 Dark2'};
+function showThemeMenu(){
+  const m=document.getElementById('more-menu'),cur=getThemeMode();
+  m.innerHTML=Object.entries(THEME_NAMES).map(([k,v])=>`<button type="button" data-k="${k}">${k===cur?'✓ ':''}${v}</button>`).join('');
+  m.querySelectorAll('button').forEach(b=>b.onclick=()=>{m.hidden=true;setThemeMode(b.dataset.k);});
+  setTimeout(()=>{m.hidden=false;},0);
 }
 document.addEventListener('click',e=>{const m=document.getElementById('more-menu');if(m&&!m.hidden&&!m.contains(e.target))m.hidden=true;});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=document.getElementById('more-menu');if(m)m.hidden=true;}});
