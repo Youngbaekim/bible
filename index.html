@@ -1913,7 +1913,7 @@ async function cmLoadProxy(){
   const want=cmDate;
   try{
     const res=await fetch(SB_URL+'/functions/v1/dailybible',{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+authToken,'Content-Type':'application/json'},body:JSON.stringify({date:want,audio:true})});
-    if(!res.ok||!(res.headers.get('content-type')||'').includes('audio')){const j=await res.json().catch(()=>({}));throw new Error(j.error||('오류 '+res.status));}
+    if(!res.ok||!(res.headers.get('content-type')||'').includes('audio')){const j=await res.json().catch(()=>({}));throw new Error(j.error||(res.ok&&j.blocks?'서버 기능(dailybible)이 이전 버전입니다. Supabase에서 다시 배포해 주세요.':'오류 '+res.status));}
     const blob=await res.blob();
     if(want!==cmDate||!document.getElementById('cm-modal').classList.contains('open'))return;
     cmBlobUrl=URL.createObjectURL(blob);cmAudio.src=cmBlobUrl;cmPMsg('');
