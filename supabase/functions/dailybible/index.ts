@@ -32,8 +32,19 @@ Deno.serve(async (req) => {
     if (!email) return json({ error: "login required" }, 401);
     if (!owners.includes(email)) return json({ error: "not allowed" }, 403);
 
-    const { date } = await req.json();
+    const { date, audio } = await req.json();
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date || "")) return json({ error: "bad date" }, 400);
+    // 오디오 해설(mp3) 중계: 공식 페이지에서 재생하는 것과 같은 파일을 받아 그대로 전달(저장 없음)
+    if (audio) {
+      const ymd = date.replace(/-/g, "");
+      const a = await fetch(`https://mp3.dailybible.or.kr/kor/${ymd.slice(0, 4)}/${ymd}.mp3`, {
+        headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)", "Referer": "https://sum.su.or.kr:8888/bible/today" },
+      });
+      if (!a.ok || !a.body) return json({ error: `오디오 없음(${a.status})` }, a.status === 404 ? 404 : 502);
+      const h: Record<string, string> = { ...CORS, "Content-Type": "audio/mpeg", "Cache-Control": "no-store" };
+      const len = a.headers.get("content-length"); if (len) h["Content-Length"] = len;
+      return new Response(a.body, { status: 200, headers: h });
+    }
     const r = await fetch(`https://sum.su.or.kr:8888/bible/today?qt_ty=QT1&base_de=${date}`,
       { headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" } });
     if (!r.ok) return json({ error: `source ${r.status}` }, 502);

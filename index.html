@@ -582,6 +582,25 @@ body.bright2 #cm-body .cm-g{color:#8a6030}
 body.bright2 #cm-body .cm-ref{border-color:#d4c4a0}
 #cm-box .cm-btn{border:1px solid #d1d5db;background:transparent;border-radius:6px;padding:2px 8px;font-size:12px;cursor:pointer;margin-right:6px;font-family:inherit;color:inherit}
 .cm-foot{font-size:11px;color:#9ca3af;text-align:center;padding:6px 10px;border-top:1px solid #e5e7eb}
+/* ── 해설 오디오 재생 막대 ── */
+#cm-player{display:flex;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid #e5e7eb;font-family:'Noto Sans KR',sans-serif}
+#cm-play{width:40px;height:40px;flex:none;border-radius:50%;border:none;background:#4f46e5;color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+#cm-play:disabled{opacity:.5;cursor:default}
+#cm-seek{flex:1;min-width:0;accent-color:#4f46e5;height:24px;cursor:pointer}
+#cm-seek:disabled{cursor:default}
+.cm-time{font-size:12px;color:#6b7280;min-width:38px;text-align:center;font-variant-numeric:tabular-nums;flex:none}
+#cm-rate{flex:none;height:32px;font-size:13px;font-weight:700;border:1px solid #d1d5db;border-radius:6px;background:transparent;color:inherit;padding:0 4px;cursor:pointer;font-family:inherit}
+#cm-pmsg{font-size:11px;color:#9ca3af;text-align:center;padding:0 12px 4px;min-height:0}
+#cm-pmsg:empty{display:none}
+body.dark #cm-player,body.dark2 #cm-player{border-color:#2c3137}
+body.dark #cm-play,body.dark2 #cm-play{background:#8fb0e6;color:#10151c}
+body.dark #cm-seek,body.dark2 #cm-seek{accent-color:#8fb0e6}
+body.dark #cm-rate,body.dark2 #cm-rate{border-color:#3a4048;background:#1b1e22}
+body.bright2 #cm-player{border-color:#d4c4a0}
+body.bright2 #cm-play{background:#8a6030}
+body.bright2 #cm-seek{accent-color:#8a6030}
+body.bright2 #cm-rate{border-color:#c4b08a}
+@media(max-width:600px){#cm-player{gap:6px;padding:8px 10px}.cm-time{min-width:34px;font-size:11px}}
 body.dark #cm-box,body.dark2 #cm-box{background:#1b1e22;border:1px solid #3a4048;color:#d5dade}
 body.bright2 #cm-box{background:#f8f3ea;border:1px solid #c4b08a;color:#3d2b1a}
 /* ── 매일성경 범위 표시선 ── */
@@ -1846,6 +1865,7 @@ let cmDate='',cmSeq=0;
 async function openCM(y,m,d,txt){
   if(!(authUser&&authAllowed))return;
   cmDate=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+  if(cmAudioDate!==cmDate)cmAudioReset();
   document.getElementById('cm-title').textContent=`매일성경 해설 · ${m}/${d} ${txt}`;
   const body=document.getElementById('cm-body');
   body.innerHTML='<div class="cm-msg">해설을 불러오는 중…</div>';body.scrollTop=0;
@@ -1863,8 +1883,66 @@ async function openCM(y,m,d,txt){
 function cmNewWin(){if(cmDate)window.open(cmUrl(cmDate),'_blank','noopener');}
 function closeCM(){
   const m=document.getElementById('cm-modal');if(!m.classList.contains('open'))return;
-  m.classList.remove('open');cmSeq++;
+  m.classList.remove('open');cmSeq++;cmAudioReset();
 }
+// ── 해설 오디오: 성서유니온 오디오 해설(mp3.dailybible.or.kr). 바로 재생이 막히면 Edge Function으로 받아 재생 ──
+const cmAudio=new Audio();cmAudio.preload='none';
+let cmAudioDate='',cmBlobUrl='',cmProxyTried=false,cmSeeking=false;
+const CM_RATE_KEY='bible_cm_rate';
+const cmFmt=t=>{if(!isFinite(t)||t<0)return'--:--';t=Math.floor(t);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0');};
+const cmMp3=d=>`https://mp3.dailybible.or.kr/kor/${d.slice(0,4)}/${d.replace(/-/g,'')}.mp3`;
+function cmPMsg(t){document.getElementById('cm-pmsg').textContent=t||'';}
+function cmUI(){
+  const pb=document.getElementById('cm-play'),sk=document.getElementById('cm-seek');
+  const playing=!cmAudio.paused&&!cmAudio.ended;
+  pb.textContent=playing?'❚❚':'▶';pb.setAttribute('aria-label',playing?'멈춤':'재생');
+  const d=cmAudio.duration;
+  if(isFinite(d)&&d>0){sk.disabled=false;sk.max=Math.floor(d);document.getElementById('cm-dur').textContent=cmFmt(d);}
+  if(!cmSeeking){sk.value=Math.floor(cmAudio.currentTime||0);document.getElementById('cm-cur').textContent=cmFmt(cmAudio.currentTime||0);}
+}
+function cmAudioReset(){
+  cmAudio.pause();cmAudio.removeAttribute('src');cmAudio.load();
+  if(cmBlobUrl){URL.revokeObjectURL(cmBlobUrl);cmBlobUrl='';}
+  cmAudioDate='';cmProxyTried=false;cmPMsg('');
+  const sk=document.getElementById('cm-seek');sk.disabled=true;sk.max=0;sk.value=0;
+  document.getElementById('cm-cur').textContent='0:00';document.getElementById('cm-dur').textContent='--:--';
+  document.getElementById('cm-play').disabled=false;cmUI();
+}
+async function cmLoadProxy(){
+  cmProxyTried=true;cmPMsg('오디오를 받는 중…');document.getElementById('cm-play').disabled=true;
+  const want=cmDate;
+  try{
+    const res=await fetch(SB_URL+'/functions/v1/dailybible',{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+authToken,'Content-Type':'application/json'},body:JSON.stringify({date:want,audio:true})});
+    if(!res.ok||!(res.headers.get('content-type')||'').includes('audio')){const j=await res.json().catch(()=>({}));throw new Error(j.error||('오류 '+res.status));}
+    const blob=await res.blob();
+    if(want!==cmDate||!document.getElementById('cm-modal').classList.contains('open'))return;
+    cmBlobUrl=URL.createObjectURL(blob);cmAudio.src=cmBlobUrl;cmPMsg('');
+    cmAudio.play().catch(()=>cmPMsg('준비되었습니다. ▶를 눌러 재생하세요.'));
+  }catch(e){cmPMsg('오디오 해설을 불러오지 못했습니다: '+e.message);}
+  finally{document.getElementById('cm-play').disabled=false;cmUI();}
+}
+function cmToggle(){
+  if(!cmDate)return;
+  if(cmAudioDate!==cmDate){cmAudioReset();cmAudioDate=cmDate;cmAudio.src=cmMp3(cmDate);cmPMsg('오디오를 여는 중…');}
+  if(cmAudio.paused){cmAudio.play().then(()=>cmPMsg('')).catch(()=>{});}
+  else cmAudio.pause();
+}
+cmAudio.addEventListener('error',()=>{
+  if(!cmAudioDate||cmBlobUrl)return;            // 받은 파일 재생 중 오류는 무시
+  if(!cmProxyTried)cmLoadProxy();                // 바로 재생이 막히면 서버 경유로 다시 시도
+});
+['play','pause','ended','timeupdate','loadedmetadata','durationchange'].forEach(ev=>cmAudio.addEventListener(ev,cmUI));
+cmAudio.addEventListener('playing',()=>cmPMsg(''));
+document.addEventListener('DOMContentLoaded',function(){   // 재생 막대 HTML은 이 스크립트 뒤에 있음
+  const sk=document.getElementById('cm-seek'),rt=document.getElementById('cm-rate');
+  sk.addEventListener('input',()=>{cmSeeking=true;document.getElementById('cm-cur').textContent=cmFmt(+sk.value);});
+  sk.addEventListener('change',()=>{cmAudio.currentTime=+sk.value;cmSeeking=false;cmUI();});
+  let r='1';try{r=localStorage.getItem(CM_RATE_KEY)||'1';}catch(e){}
+  if([...rt.options].some(o=>o.value===r))rt.value=r;
+  const apply=()=>{cmAudio.playbackRate=+rt.value;cmAudio.defaultPlaybackRate=+rt.value;};
+  apply();cmAudio.addEventListener('loadedmetadata',apply);
+  rt.addEventListener('change',()=>{apply();try{localStorage.setItem(CM_RATE_KEY,rt.value);}catch(e){}});
+});
 document.addEventListener('click',e=>{if(e.target&&e.target.id==='cm-modal')closeCM();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCM();});
 function planShift(d){
@@ -2292,6 +2370,14 @@ if('serviceWorker' in navigator){
   <div id="cm-box">
     <div class="help-head"><span id="cm-title">매일성경 해설</span><span><button type="button" class="cm-btn" onclick="cmNewWin()" title="공식 페이지를 새 창으로">새 창</button><button type="button" class="sync-x" onclick="closeCM()">✕</button></span></div>
     <div id="cm-body"></div>
+    <div id="cm-player">
+      <button type="button" id="cm-play" onclick="cmToggle()" title="재생/멈춤" aria-label="재생">▶</button>
+      <span class="cm-time" id="cm-cur">0:00</span>
+      <input type="range" id="cm-seek" min="0" max="0" step="1" value="0" disabled aria-label="재생 위치">
+      <span class="cm-time" id="cm-dur">--:--</span>
+      <select id="cm-rate" title="재생 속도" aria-label="재생 속도"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.3">1.3×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+    </div>
+    <div id="cm-pmsg"></div>
     <div class="cm-foot">출처: 성서유니온 매일성경 해설 · 개인 열람용</div>
   </div>
 </div>
