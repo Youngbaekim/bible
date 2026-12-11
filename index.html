@@ -1939,9 +1939,17 @@ document.addEventListener('DOMContentLoaded',function(){   // 재생 막대 HTML
   sk.addEventListener('change',()=>{cmAudio.currentTime=+sk.value;cmSeeking=false;cmUI();});
   let r='1';try{r=localStorage.getItem(CM_RATE_KEY)||'1';}catch(e){}
   if([...rt.options].some(o=>o.value===r))rt.value=r;
-  const apply=()=>{cmAudio.playbackRate=+rt.value;cmAudio.defaultPlaybackRate=+rt.value;};
-  apply();cmAudio.addEventListener('loadedmetadata',apply);
-  rt.addEventListener('change',()=>{apply();try{localStorage.setItem(CM_RATE_KEY,rt.value);}catch(e){}});
+  // 선택한 속도를 유지: 브라우저·확장 프로그램이 1배속으로 되돌려도 다시 적용(2초에 3회까지만, 다툼 방지)
+  let want=+rt.value,fix=[];
+  const apply=()=>{if(cmAudio.defaultPlaybackRate!==want)cmAudio.defaultPlaybackRate=want;if(cmAudio.playbackRate!==want)cmAudio.playbackRate=want;};
+  apply();['loadedmetadata','loadeddata','canplay','play','playing'].forEach(ev=>cmAudio.addEventListener(ev,apply));
+  cmAudio.addEventListener('ratechange',()=>{
+    if(Math.abs(cmAudio.playbackRate-want)<0.01)return;
+    const now=Date.now();fix=fix.filter(t=>now-t<2000);
+    if(fix.length<3){fix.push(now);setTimeout(apply,0);}
+    else{want=cmAudio.playbackRate;const v=String(want);if([...rt.options].some(o=>o.value===v))rt.value=v;}  // 외부 조절을 이기지 못하면 그 값을 표시
+  });
+  rt.addEventListener('change',()=>{want=+rt.value;fix=[];apply();try{localStorage.setItem(CM_RATE_KEY,rt.value);}catch(e){}});
 });
 document.addEventListener('click',e=>{if(e.target&&e.target.id==='cm-modal')closeCM();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCM();});
