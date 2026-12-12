@@ -494,7 +494,7 @@ body .vi.cp:not(.vi-row){border-left-color:transparent !important} /* 이어쓰�
 /* ── 매일성경 팝업 ── */
 #plan-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:2000;align-items:flex-start;justify-content:center;padding:50px 0 20px}
 #plan-modal.open{display:flex}
-#plan-box{background:#fff;border-radius:12px;width:min(420px,94vw);max-height:calc(100vh - 70px);display:flex;flex-direction:column;box-shadow:0 12px 40px rgba(0,0,0,0.25);font-family:'Noto Sans KR',sans-serif;color:#111827;overflow:hidden}
+#plan-box{background:#fff;border-radius:12px;width:min(480px,94vw);max-height:calc(100vh - 70px);display:flex;flex-direction:column;box-shadow:0 12px 40px rgba(0,0,0,0.25);font-family:'Noto Sans KR',sans-serif;color:#111827;overflow:hidden}
 #plan-nav{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 12px;border-bottom:1px solid #e5e7eb}
 .pn-cur{font-size:16px;font-weight:700;min-width:110px;text-align:center}
 .pn-arr,.pn-side{border:none;background:transparent;cursor:pointer;font-family:inherit;color:#4f46e5;border-radius:6px}
@@ -561,25 +561,25 @@ body.bright2 #more-menu button:active,body.bright2 #more-menu button:hover{backg
 .panel-text{position:relative;overflow-anchor:none} /* 앞 장 붙일 때 위치 보정은 직접 처리 */
 .ch-block+.ch-block{margin-top:var(--chgap,77px)} /* 장과 장 사이 본문 3줄 높이 */
 /* ── 매일성경 해설 단추·팝업(공식 페이지를 그대로 띄움, 본문 복사 없음) ── */
-.pr-cm{font-size:11px;font-weight:700;padding:2px 8px;border-radius:9px;border:1px solid #4f46e5;color:#4f46e5;background:transparent;white-space:nowrap}
-.pr-cm:hover{background:#4f46e5;color:#fff}
-body.dark .pr-cm,body.dark2 .pr-cm{border-color:#8fb0e6;color:#8fb0e6}
-body.bright2 .pr-cm{border-color:#8a6030;color:#8a6030}
+.pr-cm,.pr-par{font-size:11px;font-weight:700;padding:2px 8px;border-radius:9px;border:1px solid #4f46e5;color:#4f46e5;background:transparent;white-space:nowrap}
+.pr-cm:hover,.pr-par:hover{background:#4f46e5;color:#fff}
+body.dark .pr-cm,body.dark2 .pr-cm,body.dark .pr-par,body.dark2 .pr-par{border-color:#8fb0e6;color:#8fb0e6}
+body.bright2 .pr-cm,body.bright2 .pr-par{border-color:#8a6030;color:#8a6030}
 #cm-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:2100;align-items:flex-start;justify-content:center;padding:30px 0 12px}
 #cm-modal.open{display:flex}
 #cm-box{background:#fff;border-radius:12px;width:min(720px,96vw);max-height:calc(100vh - 42px);display:flex;flex-direction:column;box-shadow:0 12px 40px rgba(0,0,0,.25);font-family:'Noto Sans KR',sans-serif;color:#111827;overflow:hidden}
 #cm-body{flex:1;overflow:auto;padding:6px 20px 20px;font-size:15px;line-height:1.8;word-break:keep-all}
-#cm-body .cm-meta{font-size:12px;color:#6b7280;margin:10px 0 2px}
-#cm-body .cm-t{font-size:19px;font-weight:700;margin:2px 0 4px}
-#cm-body .cm-ref{font-size:13px;color:#4b5563;padding:6px 10px;border:1px solid #e5e7eb;border-radius:8px;margin:6px 0 12px}
-#cm-body .cm-b{margin:0 0 12px}
-#cm-body .cm-g{font-weight:700;color:#4f46e5;margin:18px 0 6px}
-#cm-body .cm-p{white-space:pre-line;margin:0 0 10px}
-#cm-body .cm-msg{color:#6b7280;text-align:center;padding:40px 0}
-body.dark #cm-body .cm-g,body.dark2 #cm-body .cm-g{color:#8fb0e6}
-body.dark #cm-body .cm-ref,body.dark2 #cm-body .cm-ref{border-color:#3a4048;color:#aab3bd}
-body.bright2 #cm-body .cm-g{color:#8a6030}
-body.bright2 #cm-body .cm-ref{border-color:#d4c4a0}
+.cm-txt .cm-meta{font-size:12px;color:#6b7280;margin:10px 0 2px}
+.cm-txt .cm-t{font-size:19px;font-weight:700;margin:2px 0 4px}
+.cm-txt .cm-ref{font-size:13px;color:#4b5563;padding:6px 10px;border:1px solid #e5e7eb;border-radius:8px;margin:6px 0 12px}
+.cm-txt .cm-b{margin:0 0 12px}
+.cm-txt .cm-g{font-weight:700;color:#4f46e5;margin:18px 0 6px}
+.cm-txt .cm-p{white-space:pre-line;margin:0 0 10px}
+.cm-txt .cm-msg{color:#6b7280;text-align:center;padding:40px 0}
+body.dark .cm-txt .cm-g,body.dark2 .cm-txt .cm-g{color:#8fb0e6}
+body.dark .cm-txt .cm-ref,body.dark2 .cm-txt .cm-ref{border-color:#3a4048;color:#aab3bd}
+body.bright2 .cm-txt .cm-g{color:#8a6030}
+body.bright2 .cm-txt .cm-ref{border-color:#d4c4a0}
 #cm-box .cm-btn{border:1px solid #d1d5db;background:transparent;border-radius:6px;padding:2px 8px;font-size:12px;cursor:pointer;margin-right:6px;font-family:inherit;color:inherit}
 .cm-foot{font-size:11px;color:#9ca3af;text-align:center;padding:6px 10px;border-top:1px solid #e5e7eb}
 /* ── 해설 오디오 재생 막대 ── */
@@ -603,6 +603,27 @@ body.bright2 #cm-rate{border-color:#c4b08a}
 @media(max-width:600px){#cm-player{gap:6px;padding:8px 10px}.cm-time{min-width:34px;font-size:11px}}
 body.dark #cm-box,body.dark2 #cm-box{background:#1b1e22;border:1px solid #3a4048;color:#d5dade}
 body.bright2 #cm-box{background:#f8f3ea;border:1px solid #c4b08a;color:#3d2b1a}
+/* ── 병행: 본문 옆 해설 창 + 작은 재생 막대 ── */
+.cmp-bar{gap:6px}
+.cmp-title{flex:1;min-width:0;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'Noto Sans KR',sans-serif;padding-left:4px}
+.cmp-bar .cm-btn{border:1px solid #d1d5db;background:transparent;border-radius:6px;padding:2px 8px;font-size:12px;cursor:pointer;font-family:inherit;color:inherit;flex:none}
+.cmp-bar .close-btn{margin-left:0}
+.cmp-body{font-family:'Noto Sans KR',sans-serif;line-height:1.8;word-break:keep-all}
+.cm-panel #cm-player{flex-shrink:0}
+.cm-panel #cm-pmsg{flex-shrink:0}
+#cm-mini{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:1500;align-items:center;gap:8px;padding:5px 6px;border-radius:24px;background:#fff;border:1px solid #d1d5db;box-shadow:0 6px 20px rgba(0,0,0,.18);font-family:'Noto Sans KR',sans-serif;color:#111827;white-space:nowrap}
+#cm-mini.show{display:flex}
+#cm-mini-play{width:36px;height:36px;flex:none;border-radius:50%;border:none;background:#4f46e5;color:#fff;font-size:14px;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
+#cm-mini-time{font-size:12px;color:#6b7280;font-variant-numeric:tabular-nums;min-width:80px;text-align:center}
+#cm-mini-go{border:1px solid #4f46e5;color:#4f46e5;background:transparent;border-radius:14px;font-size:12px;font-weight:700;padding:5px 11px;cursor:pointer;font-family:inherit}
+body.dark #cm-mini,body.dark2 #cm-mini{background:#1b1e22;border-color:#3a4048;color:#d5dade}
+body.dark #cm-mini-play,body.dark2 #cm-mini-play{background:#8fb0e6;color:#10151c}
+body.dark #cm-mini-go,body.dark2 #cm-mini-go{border-color:#8fb0e6;color:#8fb0e6}
+body.dark .cmp-bar .cm-btn,body.dark2 .cmp-bar .cm-btn{border-color:#3a4048}
+body.bright2 #cm-mini{background:#f8f3ea;border-color:#c4b08a;color:#3d2b1a}
+body.bright2 #cm-mini-play{background:#8a6030}
+body.bright2 #cm-mini-go{border-color:#8a6030;color:#8a6030}
+body.bright2 .cmp-bar .cm-btn{border-color:#c4b08a}
 /* ── 매일성경 범위 표시선 ── */
 .rp-line{position:relative;height:0;border-top:2px solid #f03e3e;margin:10px 0 8px;clear:both}
 .rp-tag{position:absolute;right:0;bottom:3px;font-size:11px;font-weight:700;color:#f03e3e;font-family:'Noto Sans KR',sans-serif;white-space:nowrap;line-height:1}
@@ -1009,6 +1030,7 @@ function applyGlobal(){
   document.querySelectorAll('.footnote,.sec-footnotes').forEach(e=>{e.style.fontFamily=gFont;e.style.fontSize=vFN();});
   document.querySelectorAll('.verse-row').forEach(e=>{e.style.marginBottom=vMB();});
   document.querySelectorAll('.verse-num').forEach(e=>{e.style.paddingTop=vPT();});
+  document.querySelectorAll('.cmp-body').forEach(e=>{e.style.fontSize=gSize+'px';}); // 병행 해설 창
 }
 
 let pid=0;const panels=[];
@@ -1862,6 +1884,16 @@ const CM_URL='https://sum.su.or.kr:8888/bible/today';
 const cmUrl=date=>`${CM_URL}?qt_ty=QT1&base_de=${date}#bibleTab`; // #bibleTab: 읽기표·본문·해설 탭 위치로 바로 이동
 let cmDate='',cmSeq=0;
 // 해설 본문은 Edge Function(dailybible)이 공식 페이지에서 읽어 옴 — 저장 없음, OWNER_EMAILS 계정만 열람
+// 해설 본문 받아 HTML로(팝업·병행 창 공용)
+async function cmFetchHtml(date){
+  try{
+    const res=await fetch(SB_URL+'/functions/v1/dailybible',{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+authToken,'Content-Type':'application/json'},body:JSON.stringify({date})});
+    const j=await res.json().catch(()=>({error:'응답 오류 '+res.status}));
+    if(!res.ok||j.error)return `<div class="cm-msg">${escH(j.error||('오류 '+res.status))}<br><small>‘새 창’으로 공식 페이지를 열 수 있습니다.</small></div>`;
+    return (j.day?`<div class="cm-meta">${escH(j.day)}</div>`:'')+(j.title?`<div class="cm-t">${escH(j.title)}</div>`:'')+(j.ref?`<div class="cm-ref">${escH(j.ref)}</div>`:'')+
+      j.blocks.map(b=>`<div class="cm-${b.k}">${escH(b.t)}</div>`).join('');
+  }catch(e){return `<div class="cm-msg">불러오지 못했습니다: ${escH(e.message)}</div>`;}
+}
 async function openCM(y,m,d,txt){
   if(!(authUser&&authAllowed))return;
   cmDate=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
@@ -1869,21 +1901,63 @@ async function openCM(y,m,d,txt){
   document.getElementById('cm-title').textContent=`매일성경 해설 · ${m}/${d} ${txt}`;
   const body=document.getElementById('cm-body');
   body.innerHTML='<div class="cm-msg">해설을 불러오는 중…</div>';body.scrollTop=0;
-  document.getElementById('cm-modal').classList.add('open');
-  const my=++cmSeq;
-  try{
-    const res=await fetch(SB_URL+'/functions/v1/dailybible',{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+authToken,'Content-Type':'application/json'},body:JSON.stringify({date:cmDate})});
-    const j=await res.json().catch(()=>({error:'응답 오류 '+res.status}));
-    if(my!==cmSeq)return;
-    if(!res.ok||j.error){body.innerHTML=`<div class="cm-msg">${escH(j.error||('오류 '+res.status))}<br><small>‘새 창’으로 공식 페이지를 열 수 있습니다.</small></div>`;return;}
-    body.innerHTML=(j.day?`<div class="cm-meta">${escH(j.day)}</div>`:'')+(j.title?`<div class="cm-t">${escH(j.title)}</div>`:'')+(j.ref?`<div class="cm-ref">${escH(j.ref)}</div>`:'')+
-      j.blocks.map(b=>`<div class="cm-${b.k}">${escH(b.t)}</div>`).join('');
-  }catch(e){if(my===cmSeq)body.innerHTML=`<div class="cm-msg">불러오지 못했습니다: ${escH(e.message)}</div>`;}
+  cmHost('modal');document.getElementById('cm-modal').classList.add('open');cmMiniUI();
+  const my=++cmSeq;const h=await cmFetchHtml(cmDate);
+  if(my===cmSeq)body.innerHTML=h;
 }
 function cmNewWin(){if(cmDate)window.open(cmUrl(cmDate),'_blank','noopener');}
 function closeCM(){
   const m=document.getElementById('cm-modal');if(!m.classList.contains('open'))return;
-  m.classList.remove('open');cmSeq++;cmAudioReset();
+  m.classList.remove('open');cmSeq++;
+  if(cpEl){cmHost('panel');if(cmAudioDate&&cmAudioDate!==cpDate)cmAudioReset();cmDate=cpDate;} // 병행 창이 있으면 재생 막대를 그쪽으로
+  else cmAudioReset();
+  cmMiniUI();
+}
+// ── 병행: 본문 창 바로 오른쪽에 해설 창(1개). 저장·공유 링크에는 넣지 않음 ──
+let cpEl=null,cpDate='',cpSeq=0,cpVis=false,cpIO=null;
+function cmHost(where){ // 재생 막대(하나)를 팝업 또는 해설 창으로 옮김
+  const pl=document.getElementById('cm-player'),pm=document.getElementById('cm-pmsg');
+  if(where==='panel'&&cpEl){cpEl.appendChild(pl);cpEl.appendChild(pm);}
+  else{const b=document.getElementById('cm-box'),f=b.querySelector('.cm-foot');b.insertBefore(pl,f);b.insertBefore(pm,f);}
+}
+async function openParallel(y,m,d,txt){
+  if(!(authUser&&authAllowed))return;
+  const p=openPlanDay(txt,y,m,d,true);if(!p)return;
+  const date=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+  if(!cpEl){
+    cpEl=document.createElement('div');cpEl.className='panel cm-panel';
+    cpEl.innerHTML='<div class="panel-bar cmp-bar"><span class="cmp-title"></span><button type="button" class="cm-btn" title="공식 페이지를 새 창으로">새 창</button><button type="button" class="close-btn" title="해설 창 닫기">✕</button></div><div class="panel-text cm-txt cmp-body"></div>';
+    cpEl.querySelector('.cm-btn').onclick=()=>{if(cpDate)window.open(cmUrl(cpDate),'_blank','noopener');};
+    cpEl.querySelector('.close-btn').onclick=closeParallel;
+    if('IntersectionObserver' in window){
+      cpIO=new IntersectionObserver(es=>{es.forEach(en=>{cpVis=en.intersectionRatio>=0.5;});cmMiniUI();},{root:document.getElementById('panels-wrap'),threshold:[0,0.5,1]});
+      cpIO.observe(cpEl);
+    }else cpVis=true;
+  }
+  p.el.after(cpEl);
+  cpDate=date;cmDate=date;if(cmAudioDate!==date)cmAudioReset();
+  cmHost('panel');
+  cpEl.querySelector('.cmp-title').textContent=`해설 · ${m}/${d} ${txt}`;
+  const body=cpEl.querySelector('.cmp-body');body.style.fontSize=gSize+'px';
+  body.innerHTML='<div class="cm-msg">해설을 불러오는 중…</div>';body.scrollTop=0;
+  setTimeout(()=>{if(!cpEl)return;cpEl.scrollIntoView({inline:'end',block:'nearest'});p.el.scrollIntoView({inline:'nearest',block:'nearest'});},80);
+  const my=++cpSeq;const h=await cmFetchHtml(date);
+  if(my===cpSeq&&cpEl)body.innerHTML=h;
+}
+function closeParallel(){
+  if(!cpEl)return;
+  cpSeq++;cmAudioReset();if(cpIO){cpIO.disconnect();cpIO=null;}
+  const el=cpEl;cpEl=null;cpDate='';cpVis=false;cmDate='';
+  cmHost('modal');el.remove();cmMiniUI();
+}
+function cpGo(){if(cpEl)cpEl.scrollIntoView({behavior:'smooth',inline:'nearest',block:'nearest'});}
+function cmMiniUI(){ // 해설 창이 화면에서 벗어나 있을 때만 작은 재생 막대
+  const mi=document.getElementById('cm-mini');if(!mi)return;
+  const show=!!(cpEl&&cmAudioDate&&!cpVis&&!document.getElementById('cm-modal').classList.contains('open'));
+  mi.classList.toggle('show',show);if(!show)return;
+  const playing=!cmAudio.paused&&!cmAudio.ended,b=document.getElementById('cm-mini-play');
+  b.textContent=playing?'❚❚':'▶';b.setAttribute('aria-label',playing?'멈춤':'재생');
+  document.getElementById('cm-mini-time').textContent=cmFmt(cmAudio.currentTime||0)+' / '+cmFmt(cmAudio.duration);
 }
 // ── 해설 오디오: 성서유니온 오디오 해설(mp3.dailybible.or.kr). 바로 재생이 막히면 Edge Function으로 받아 재생 ──
 const cmAudio=new Audio();cmAudio.preload='none';
@@ -1899,6 +1973,7 @@ function cmUI(){
   const d=cmAudio.duration;
   if(isFinite(d)&&d>0){sk.disabled=false;sk.max=Math.floor(d);document.getElementById('cm-dur').textContent=cmFmt(d);}
   if(!cmSeeking){sk.value=Math.floor(cmAudio.currentTime||0);document.getElementById('cm-cur').textContent=cmFmt(cmAudio.currentTime||0);}
+  cmMiniUI();
 }
 function cmAudioReset(){
   cmAudio.pause();cmAudio.removeAttribute('src');cmAudio.load();
@@ -1915,7 +1990,7 @@ async function cmLoadProxy(){
     const res=await fetch(SB_URL+'/functions/v1/dailybible',{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+authToken,'Content-Type':'application/json'},body:JSON.stringify({date:want,audio:true})});
     if(!res.ok||!(res.headers.get('content-type')||'').includes('audio')){const j=await res.json().catch(()=>({}));throw new Error(j.error||(res.ok&&j.blocks?'서버 기능(dailybible)이 이전 버전입니다. Supabase에서 다시 배포해 주세요.':'오류 '+res.status));}
     const blob=await res.blob();
-    if(want!==cmDate||!document.getElementById('cm-modal').classList.contains('open'))return;
+    if(want!==cmDate||!(cpEl||document.getElementById('cm-modal').classList.contains('open')))return;
     cmBlobUrl=URL.createObjectURL(blob);cmAudio.src=cmBlobUrl;cmPMsg('');
     cmAudio.play().catch(()=>cmPMsg('준비되었습니다. ▶를 눌러 재생하세요.'));
   }catch(e){cmPMsg('오디오 해설을 불러오지 못했습니다: '+e.message);}
@@ -1975,11 +2050,12 @@ function renderPlan(scrollToday){
     const d=i+1,dt=new Date(planY,planM-1,d),w=dt.getDay();
     const today=(t.getFullYear()===planY&&t.getMonth()+1===planM&&t.getDate()===d);
     return `<button type="button" class="plan-row${today?' today':''}${w===0?' sun':''}" data-i="${i}">
-      <span class="pr-d">${d}</span><span class="pr-w">${W[w]}</span><span class="pr-t">${txt}</span>${today?'<span class="pr-tag">오늘</span>':''}${cmOK?'<span class="pr-cm" role="button" title="성서유니온 매일성경 해설">해설</span>':''}</button>`;
+      <span class="pr-d">${d}</span><span class="pr-w">${W[w]}</span><span class="pr-t">${txt}</span>${today?'<span class="pr-tag">오늘</span>':''}${cmOK?'<span class="pr-cm" role="button" title="성서유니온 매일성경 해설">해설</span><span class="pr-par" role="button" title="본문 옆에 해설 창을 함께 열기">병행</span>':''}</button>`;
   }).join('');
   document.querySelectorAll('#plan-list .plan-row').forEach(b=>b.onclick=e=>{
     const i=+b.dataset.i;
     if(e.target.closest('.pr-cm')){e.stopPropagation();openCM(planY,planM,i+1,list[i]);return;}
+    if(e.target.closest('.pr-par')){e.stopPropagation();openParallel(planY,planM,i+1,list[i]);return;}
     openPlanDay(list[i],planY,planM,i+1);
   });
   const box=document.getElementById('plan-list');
@@ -1997,8 +2073,8 @@ function parsePlanRange(txt){
   }
   return {book,c1,v1:+m[3],c2:m[4]?+m[4]:c1,v2:m[5]?+m[5]:+m[3]};
 }
-function openPlanDay(txt,y,mo,d){
-  const r=parsePlanRange(txt);if(!r)return;
+function openPlanDay(txt,y,mo,d,noScroll){
+  const r=parsePlanRange(txt);if(!r)return null;
   closePlan();
   const tr=panels.length?panels[0].getState().trans:'kor';
   const useTr=['kor','saebeon','esv','niv','NKJV','kjv','asv','web'].includes(tr)?tr:'kor';
@@ -2009,7 +2085,8 @@ function openPlanDay(txt,y,mo,d){
   else p=panels[panels.length-1];
   p.setBookChapter(r.book,r.c1,useTr,null,true,mark);
   saveSession();
-  setTimeout(()=>p.el.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'}),60);
+  if(!noScroll)setTimeout(()=>p.el.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'}),60);
+  return p;
 }
 function parsePlan(t){return parseRP(t);}
 document.addEventListener('click',e=>{if(e.target&&e.target.id==='plan-modal')closePlan();});
@@ -2377,18 +2454,19 @@ if('serviceWorker' in navigator){
 <div id="cm-modal">
   <div id="cm-box">
     <div class="help-head"><span id="cm-title">매일성경 해설</span><span><button type="button" class="cm-btn" onclick="cmNewWin()" title="공식 페이지를 새 창으로">새 창</button><button type="button" class="sync-x" onclick="closeCM()">✕</button></span></div>
-    <div id="cm-body"></div>
+    <div id="cm-body" class="cm-txt"></div>
     <div id="cm-player">
       <button type="button" id="cm-play" onclick="cmToggle()" title="재생/멈춤" aria-label="재생">▶</button>
       <span class="cm-time" id="cm-cur">0:00</span>
       <input type="range" id="cm-seek" min="0" max="0" step="1" value="0" disabled aria-label="재생 위치">
       <span class="cm-time" id="cm-dur">--:--</span>
-      <select id="cm-rate" title="재생 속도" aria-label="재생 속도"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.3">1.3×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+      <select id="cm-rate" title="재생 속도" aria-label="재생 속도"><option value="1" selected>1×</option><option value="1.2">1.2×</option><option value="1.3">1.3×</option><option value="1.5">1.5×</option><option value="1.7">1.7×</option></select>
     </div>
     <div id="cm-pmsg"></div>
     <div class="cm-foot">출처: 성서유니온 매일성경 해설 · 개인 열람용</div>
   </div>
 </div>
+<div id="cm-mini" role="region" aria-label="해설 오디오"><button type="button" id="cm-mini-play" onclick="cmToggle()" aria-label="재생">▶</button><span id="cm-mini-time">0:00</span><button type="button" id="cm-mini-go" onclick="cpGo()">해설 ›</button></div>
 
 <div id="help-modal">
   <div id="help-box">
