@@ -13,7 +13,20 @@
 <link rel="apple-touch-icon" href="icons/bible-maskable-192.png">
 <link rel="apple-touch-icon" sizes="512x512" href="icons/bible-maskable-512.png">
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+// ── 빈 화면 감시: 8초가 지나도 본문 창이 그려지지 않고 화면 준비도 끝나지 않으면 '다시 불러오기' 안내 ──
+(function(){
+  var ok=false;
+  document.addEventListener('DOMContentLoaded',function(){ok=true;var g=document.getElementById('boot-guard');if(g)g.remove();});
+  setTimeout(function(){
+    if(ok||document.getElementById('boot-guard')||document.querySelector('#panels .panel'))return;   // 본문 창이 이미 보이면 안내하지 않음
+    var g=document.createElement('div');g.id='boot-guard';
+    g.style.cssText='position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#f5f0e4;color:#3d2b1a;font:15px/1.6 sans-serif;text-align:center;padding:24px';
+    g.innerHTML='<div><b>화면을 불러오는 데 시간이 걸리고 있습니다.</b><br>절전에서 막 깨어났거나 인터넷이 불안정한 경우일 수 있습니다.</div><button type="button" onclick="location.reload()" style="font-size:16px;padding:10px 24px;border-radius:8px;border:1px solid #8a6030;background:#8a6030;color:#fff">다시 불러오기</button>';
+    (document.body||document.documentElement).appendChild(g);
+  },8000);
+})();
+</script>
 <title>YB 1426 다본문 성경 ✦</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&family=Noto+Sans+KR:wght@400;500;700;900&family=Nanum+Myeongjo:wght@400;700&family=Nanum+Gothic&family=KoPub+Dotum:wght@300;500&display=swap">
@@ -2615,6 +2628,8 @@ if('serviceWorker' in navigator){
   </div>
 </div>
 
+<!-- 로그인용 라이브러리: 첫 화면을 막지 않도록 본문 뒤에서 불러옴(서비스 워커가 저장본 사용) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 /* ── Google 로그인 ── */
 const sbClient = window.supabase.createClient(SB_URL, SB_KEY, {
